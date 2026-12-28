@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Prompt", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F3F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EAF2EC;
+  --color-ink: #0F1F17;
+  --color-ink-muted: #4A6054;
+  --color-border-hairline: rgba(15, 31, 23, 0.09);
+
+  --color-botanical: #15803D;
+  --color-botanical-hover: #166534;
+  --color-botanical-soft: #DCFCE7;
+
+  --color-hydro: #0284C7;
+  --color-hydro-hover: #0369A1;
+  --color-hydro-soft: #E0F2FE;
+
+  --color-dry: #DC2626;
+  --color-low: #D97706;
+  --color-optimal: #15803D;
+  --color-wet: #0284C7;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft glass surfaces strictly for dashboard chrome (never placed directly over the active WebGL canvas) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 31, 23, 0.08);
+}
+
+/* Solid translucent panel for HUD overlays sitting on top of the Three.js WebGL canvas */
+.hud-surface {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 31, 23, 0.11);
+  box-shadow: 0 12px 32px -12px rgba(15, 31, 23, 0.18);
+}
+
+.card-flat {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 31, 23, 0.085);
+}
+
+/* Custom sleek range sliders */
+input[type="range"].farm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #DDE7E0;
+  outline: none;
+}
+
+input[type="range"].farm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #15803D;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 31, 23, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].farm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].farm-slider.hydro-slider::-webkit-slider-thumb {
+  background: #0284C7;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 31, 23, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 31, 23, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
